@@ -4,15 +4,17 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 android {
-    namespace = "com.ugra.glasslab"
+    namespace = "com.gif2sticker.app"
     compileSdk = 36
     defaultConfig {
         applicationId = "com.ugra.glasslab"
         minSdk = 33
-        targetSdk = 36
-        versionCode = 1
-        versionName = "11.0-lab"
+        ndk { abiFilters += "arm64-v8a" }
+        targetSdk = 34
+        versionCode = 11
+        versionName = "11.0-integrated-beta"
     }
+    packaging { jniLibs { useLegacyPackaging = true; keepDebugSymbols += "**/libgifffmpeg.so" } }
     buildFeatures { compose = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
 }
