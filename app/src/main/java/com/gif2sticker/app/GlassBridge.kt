@@ -43,17 +43,17 @@ import kotlin.math.roundToInt
 private val tabs = listOf("Import", "Studio", "Library", "Settings")
 private val order = listOf(0,3,1,2)
 class GlassBridge {
-    private var section by mutableIntStateOf(0)
-    fun setSection(value: Int) { section = value }
+    private var selectedSection by mutableIntStateOf(0)
+    fun setSection(value: Int) { selectedSection = value }
     fun mount(activity: MainActivity, shell: View, dark: Boolean, initial: Int) {
-        section = initial
+        selectedSection = initial
         activity.setContent { MaterialTheme(colorScheme = if(dark) darkColorScheme() else lightColorScheme()) {
             Host(activity, shell, dark)
         } }
     }
     @Composable private fun Host(activity: MainActivity, shell: View, dark: Boolean) {
         val backdrop = rememberLayerBackdrop()
-        val selected = order.indexOf(section).coerceAtLeast(0)
+        val selected = order.indexOf(selectedSection).coerceAtLeast(0)
         val haptics = LocalHapticFeedback.current
         val selectedNow by rememberUpdatedState(selected)
         val shape = RoundedCornerShape(32.dp)
